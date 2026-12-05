@@ -495,7 +495,7 @@ namespace NServiceBus
             {
                 const int maxDegreeOfReceiveParallelism = 32;
 
-                if (field is < 1 or > maxDegreeOfReceiveParallelism)
+                if (value is < 1 or > maxDegreeOfReceiveParallelism)
                 {
                     throw new ArgumentOutOfRangeException(nameof(DegreeOfReceiveParallelism), value,
                         $"DegreeOfParallelism must be between 1 and {maxDegreeOfReceiveParallelism}.");

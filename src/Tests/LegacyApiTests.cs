@@ -17,7 +17,7 @@ namespace NServiceBus.Transport.AzureStorageQueues.Tests
             var expectedMaximumWaitTimeWhenIdle = TimeSpan.FromSeconds(42);
             // Func<string, string> expectedQueueNameSanitizer = s => "42";
             var expectedBatchSize = 42 - 20;
-            var expectedDegreeOfReceiveParallelism = 42;
+            var expectedDegreeOfReceiveParallelism = 21;
             Func<QueueMessage, MessageWrapper> expectedMessagesUnwrapper = message => null;
             var expectedDelayedDeliveryTableName = "table42";
             var expectedDefaultAccountAlias = "alias42";
