@@ -3,6 +3,7 @@ namespace NServiceBus.Transport.AzureStorageQueues
     using System;
     using System.Collections.Concurrent;
     using System.Collections.Generic;
+    using System.Diagnostics.CodeAnalysis;
     using System.Threading;
     using System.Threading.Tasks;
 
@@ -15,14 +16,18 @@ namespace NServiceBus.Transport.AzureStorageQueues
             this.cacheFor = cacheFor;
         }
 
-        public Task<IEnumerable<string>> GetSubscribers(Type eventType, CancellationToken cancellationToken = default)
+        public Task<IEnumerable<string>> GetSubscribers([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)] Type eventType, CancellationToken cancellationToken = default)
         {
-            var cacheItem = Cache.GetOrAdd(eventType,
-                (Type type, (ISubscriptionStore store, CancellationToken token) args) => new CachedSubscriptions
+            if (!Cache.TryGetValue(eventType, out var cacheItem))
+            {
+                cacheItem = new CachedSubscriptions
                 {
                     StoredUtc = DateTime.UtcNow,
-                    Subscribers = args.store.GetSubscribers(type, args.token)
-                }, (inner, cancellationToken));
+                    Subscribers = inner.GetSubscribers(eventType, cancellationToken)
+                };
+
+                Cache.TryAdd(eventType, cacheItem);
+            }
 
             var age = DateTime.UtcNow - cacheItem.StoredUtc;
             if (age >= cacheFor)
