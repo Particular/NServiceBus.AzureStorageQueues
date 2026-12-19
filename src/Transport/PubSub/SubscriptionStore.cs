@@ -3,6 +3,7 @@ namespace NServiceBus.Transport.AzureStorageQueues
     using System;
     using System.Collections.Concurrent;
     using System.Collections.Generic;
+    using System.Diagnostics.CodeAnalysis;
     using System.Linq;
     using System.Threading;
     using System.Threading.Tasks;
@@ -16,7 +17,7 @@ namespace NServiceBus.Transport.AzureStorageQueues
         public SubscriptionStore(AzureStorageAddressingSettings storageAddressingSettings) =>
             this.storageAddressingSettings = storageAddressingSettings;
 
-        public async Task<IEnumerable<string>> GetSubscribers(Type eventType, CancellationToken cancellationToken = default)
+        public async Task<IEnumerable<string>> GetSubscribers([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)] Type eventType, CancellationToken cancellationToken = default)
         {
             var topics = GetTopics(eventType);
 
@@ -74,14 +75,16 @@ namespace NServiceBus.Transport.AzureStorageQueues
                 cancellationToken);
         }
 
-        string[] GetTopics(Type messageType) => eventTypeToTopicListMap.GetOrAdd(messageType, static messageType => GenerateTopics(messageType));
+        string[] GetTopics([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)] Type messageType) =>
+            // TODO: Current implementation static no-closure optimization in order to gain trimmability certainty - revisit later
+            eventTypeToTopicListMap.GetOrAdd(messageType, _ => GenerateTopics(messageType));
 
-        internal static string[] GenerateTopics(Type messageType) =>
+        internal static string[] GenerateTopics([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)] Type messageType) =>
             GenerateMessageHierarchy(messageType)
                 .Select(static topicName => TopicName.From(topicName))
                 .ToArray();
 
-        static IEnumerable<Type> GenerateMessageHierarchy(Type messageType)
+        static IEnumerable<Type> GenerateMessageHierarchy([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.Interfaces)] Type messageType)
         {
             if (messageType == null)
             {
