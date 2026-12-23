@@ -3,7 +3,6 @@ namespace NServiceBus.Transport.AzureStorageQueues
     using System;
     using System.Buffers;
     using System.Buffers.Text;
-    using System.Runtime.Serialization;
     using Azure.Transports.WindowsAzureStorageQueues;
     using global::Azure.Storage.Queues.Models;
     using Logging;
@@ -44,7 +43,7 @@ namespace NServiceBus.Transport.AzureStorageQueues
                     }
                 }
 
-                throw new SerializationException("Message cannot be unwrapped");
+                return null;
             }
             finally
             {
