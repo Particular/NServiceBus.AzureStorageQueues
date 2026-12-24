@@ -1,7 +1,6 @@
 ﻿namespace NServiceBus.Transport.AzureStorageQueues
 {
     using System;
-    using System.Runtime.Serialization;
     using System.Threading;
     using System.Threading.Tasks;
     using Azure.Transports.WindowsAzureStorageQueues;
@@ -30,22 +29,32 @@
         /// <summary>
         /// Unwraps the raw message body.
         /// </summary>
-        /// <exception cref="SerializationException">Thrown when the raw message could not be unwrapped. The raw message is automatically moved to the error queue before this exception is thrown.</exception>
-        /// <returns>The actual message wrapper.</returns>
-        public async Task<MessageWrapper> Unwrap(CancellationToken cancellationToken = default)
+        /// <returns>
+        /// The message wrapper carried by the raw message. When the raw message is not an NServiceBus envelope, a wrapper holding the
+        /// raw body and the native message ID is returned so that the message still reaches the NServiceBus pipeline, where a
+        /// registered envelope handler can unwrap it.
+        /// </returns>
+        public MessageWrapper Unwrap(CancellationToken cancellationToken = default)
         {
-            try
+            if (unwrappedMessage == null)
             {
                 Logger.DebugFormat("Unwrapping message with native ID: '{0}'", rawMessage.MessageId);
-                unwrappedMessage ??= unwrapper.Unwrap(rawMessage);
-                return unwrappedMessage;
-            }
-            catch (Exception ex)
-            {
-                await MoveToErrorQueueWithoutModification(cancellationToken).ConfigureAwait(false);
 
-                throw new SerializationException($"Failed to deserialize message envelope for message with id {rawMessage.MessageId}. Make sure the configured serializer is used across all endpoints or configure the message wrapper serializer for this endpoint using the `SerializeMessageWrapperWith` extension on the transport configuration. Please refer to the Azure Storage Queue Transport configuration documentation for more details.", ex);
+                try
+                {
+                    unwrappedMessage = unwrapper.Unwrap(rawMessage);
+                }
+                catch (Exception ex) when (!ex.IsCausedBy(cancellationToken))
+                {
+                    Logger.Warn($"The message envelope of the message with native ID '{rawMessage.MessageId}' could not be deserialized. The raw message is passed on so that envelope handlers registered with NServiceBus can unwrap it.", ex);
+                }
+
+                hasNServiceBusEnvelope = unwrappedMessage != null;
+
+                unwrappedMessage ??= CreateNativeMessageWrapper();
             }
+
+            return unwrappedMessage;
         }
 
         /// <summary>
@@ -85,7 +94,15 @@
         /// </summary>
         public async Task MoveToErrorQueueWithMinimalFaultHeaders(ErrorContext context, CancellationToken cancellationToken = default)
         {
-            var unwrappedMessage = await Unwrap(cancellationToken).ConfigureAwait(false);
+            var unwrappedMessage = Unwrap(cancellationToken);
+
+            if (!hasNServiceBusEnvelope)
+            {
+                // Re-wrapping a raw message would put an NServiceBus envelope around a payload that never had one.
+                await MoveToErrorQueueWithoutModification(cancellationToken).ConfigureAwait(false);
+
+                return;
+            }
 
             unwrappedMessage.Headers.Add(FaultsHeaderKeys.FailedQ, inputQueue.Name);
             unwrappedMessage.Headers.Add("NServiceBus.ExceptionInfo.ExceptionType", context.Exception.GetType().FullName);
@@ -148,6 +165,13 @@
 
         public static implicit operator QueueMessage(MessageRetrieved messageRetrieved) => messageRetrieved.rawMessage;
 
+        MessageWrapper CreateNativeMessageWrapper() => new()
+        {
+            Id = rawMessage.MessageId,
+            Headers = [],
+            Body = rawMessage.Body?.ToArray() ?? []
+        };
+
         BinaryData ReWrap(MessageWrapper wrapper)
         {
             string base64String = MessageWrapperHelper.ConvertToBase64String(wrapper, serializer);
@@ -163,6 +187,7 @@
         readonly long startTimestamp;
         readonly TimeProvider timeProvider;
         MessageWrapper unwrappedMessage;
+        bool hasNServiceBusEnvelope;
         static ILog Logger = LogManager.GetLogger<MessageRetrieved>();
     }
 

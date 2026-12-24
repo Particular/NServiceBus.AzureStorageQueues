@@ -3,7 +3,6 @@ namespace NServiceBus.Transport.AzureStorageQueues
     using System;
     using System.Buffers;
     using System.Buffers.Text;
-    using System.Runtime.Serialization;
     using Azure.Transports.WindowsAzureStorageQueues;
     using global::Azure.Storage.Queues.Models;
     using Logging;
@@ -37,14 +36,18 @@ namespace NServiceBus.Transport.AzureStorageQueues
                                 m.Headers[Headers.ReplyToAddress] = m.ReplyToAddress;
                             }
                             m.Headers[Headers.CorrelationId] = m.CorrelationId;
-                            m.Headers[Headers.MessageIntent] = m.MessageIntent.ToString(); // message intent extension method
+
+                            if (Enum.IsDefined(m.MessageIntent))
+                            {
+                                m.Headers[Headers.MessageIntent] = m.MessageIntent.ToString();
+                            }
 
                             return m;
                         }
                     }
                 }
 
-                throw new SerializationException("Message cannot be unwrapped");
+                return null;
             }
             finally
             {
