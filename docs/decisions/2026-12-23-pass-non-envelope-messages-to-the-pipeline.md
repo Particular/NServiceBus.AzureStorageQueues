@@ -37,6 +37,6 @@ Constraints that shaped the decision:
 
 ## Records
 
-- Implemented in the pull request that accompanies this change. Add the number when the pull request is opened.
+- PR #1516 — implements this decision.
 - [NServiceBus: envelope handlers](https://github.com/Particular/NServiceBus/blob/master/docs/envelope-handlers.md) — the Core contract that owns unwrapping an unknown envelope format.
 - Issue #405 and PR #407 — the infinite-redelivery problem the unwrap-time move addressed.

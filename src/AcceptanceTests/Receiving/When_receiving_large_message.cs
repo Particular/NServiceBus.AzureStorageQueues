@@ -26,8 +26,8 @@ namespace NServiceBus.Transport.AzureStorageQueues.AcceptanceTests
                         var connectionString = Testing.Utilities.GetEnvConfiguredConnectionString();
                         var queueClient = new QueueClient(connectionString, "receivinglargemessage-receiver");
 
-                        //This value is fine tuned to ensure adding the 2 error headers make the message too large
-                        string contentCloseToLimits = new string('x', (35 * 1024) + 425);
+                        // Sized so the re-wrap with the two minimal fault headers passes the 64 KiB queue limit while the message as sent stays under it.
+                        string contentCloseToLimits = new string('x', (35 * 1024) + 470);
 
                         var message = new MyMessage { SomeProperty = contentCloseToLimits, };
                         var messageSerialized = JsonSerializer.SerializeToUtf8Bytes(message);
