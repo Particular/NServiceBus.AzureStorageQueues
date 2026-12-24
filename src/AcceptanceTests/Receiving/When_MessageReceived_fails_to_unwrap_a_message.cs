@@ -120,24 +120,31 @@
         {
             var queueClient = new QueueClient(Utilities.GetEnvConfiguredConnectionString(), queueName);
             var deadline = DateTime.UtcNow + WaitTimeout;
+            MessageWrapper match = null;
 
-            while (DateTime.UtcNow < deadline)
+            while (DateTime.UtcNow < deadline && match == null)
             {
-                var peeked = await queueClient.PeekMessagesAsync(32);
+                var received = await queueClient.ReceiveMessagesAsync(32);
 
-                foreach (var message in peeked.Value)
+                foreach (var message in received.Value)
                 {
-                    if (TryReadEnvelope(message.MessageText, out var envelope)
+                    if (match == null
+                        && TryReadEnvelope(message.MessageText, out var envelope)
                         && Encoding.UTF8.GetString(envelope.Body).Contains(expectedBody, StringComparison.Ordinal))
                     {
-                        return envelope;
+                        match = envelope;
                     }
+
+                    await queueClient.DeleteMessageAsync(message.MessageId, message.PopReceipt);
                 }
 
-                await Task.Delay(PollInterval);
+                if (match == null)
+                {
+                    await Task.Delay(PollInterval);
+                }
             }
 
-            return null;
+            return match;
         }
 
         static async Task<bool> WaitForEmptyQueueAsync(string queueName)
@@ -147,9 +154,9 @@
 
             while (DateTime.UtcNow < deadline)
             {
-                var peeked = await queueClient.PeekMessagesAsync(32);
+                var properties = await queueClient.GetPropertiesAsync();
 
-                if (peeked.Value.Length == 0)
+                if (properties.Value.ApproximateMessagesCount == 0)
                 {
                     return true;
                 }
