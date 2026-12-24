@@ -49,6 +49,28 @@ namespace NServiceBus.Transport.AzureStorageQueues.Tests
             Assert.That(unwrapped.Headers[Headers.CorrelationId], Is.EqualTo("correlation-id"));
         }
 
+        [Test]
+        public void Unwrap_WhenEnvelopeCarriesNoIntent_DoesNotAddTheIntentHeader()
+        {
+            var serializer = CreateSerializer();
+            var unwrapper = new DefaultMessageEnvelopeUnwrapper(serializer);
+
+            var envelope = new MessageWrapper
+            {
+                Id = "envelope-id",
+                Headers = [],
+                Body = Encoding.UTF8.GetBytes("body")
+            };
+
+            var rawMessage = QueuesModelFactory.QueueMessage("native-id", "pop-receipt",
+                MessageWrapperHelper.ConvertToBase64String(envelope, serializer), 1);
+
+            var unwrapped = unwrapper.Unwrap(rawMessage);
+
+            Assert.That(unwrapped, Is.Not.Null);
+            Assert.That(unwrapped.Headers.ContainsKey(Headers.MessageIntent), Is.False);
+        }
+
         internal static MessageWrapperSerializer CreateSerializer()
         {
             var settings = new SettingsHolder();

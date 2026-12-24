@@ -36,7 +36,11 @@ namespace NServiceBus.Transport.AzureStorageQueues
                                 m.Headers[Headers.ReplyToAddress] = m.ReplyToAddress;
                             }
                             m.Headers[Headers.CorrelationId] = m.CorrelationId;
-                            m.Headers[Headers.MessageIntent] = m.MessageIntent.ToString(); // message intent extension method
+
+                            if (Enum.IsDefined(m.MessageIntent))
+                            {
+                                m.Headers[Headers.MessageIntent] = m.MessageIntent.ToString();
+                            }
 
                             return m;
                         }
