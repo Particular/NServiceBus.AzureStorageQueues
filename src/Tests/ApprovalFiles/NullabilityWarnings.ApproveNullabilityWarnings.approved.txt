@@ -1,0 +1,132 @@
+The following nullable warnings are present in NServiceBus.Transport.AzureStorageQueues.csproj.
+Changes that make this list longer should not be approved.
+-----
+
+src/Transport/AzureMessageQueueReceiver.cs
+  CS8618: Non-nullable field 'errorQueue' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable field 'inputQueue' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+
+src/Transport/AzureStorageQueueTransport.cs
+  CS8600: Converting null literal or possible null value to non-nullable type.
+  CS8604: Possible null reference argument for parameter 'delayedMessageStorageTableClient' in 'NativeDelayedDeliveryProcessor.NativeDelayedDeliveryProcessor(Dispatcher dispatcher, TableClient delayedMessageStorageTableClient, BlobServiceClient blobServiceClient, string errorQueueAddress, TransportTransactionMode transportTransactionMode, BackoffStrategy backoffStrategy)'.
+  CS8604: Possible null reference argument for parameter 'errorQueueAddress' in 'NativeDelayedDeliveryProcessor.NativeDelayedDeliveryProcessor(Dispatcher dispatcher, TableClient delayedMessageStorageTableClient, BlobServiceClient blobServiceClient, string errorQueueAddress, TransportTransactionMode transportTransactionMode, BackoffStrategy backoffStrategy)'.
+  CS8618: Non-nullable field 'blobServiceClientProvider' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable field 'queueServiceClientProvider' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable field 'tableServiceClientProvider' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable property 'MessageWrapperSerializationDefinition' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+
+src/Transport/Config/Extensions/AccountInfo.cs
+  CS8618: Non-nullable property 'ConnectionString' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+  CS8625: Cannot convert null literal to non-nullable reference type.
+
+src/Transport/Config/Extensions/AzureStorageAddressingSettings.cs
+  CS8602: Dereference of a possibly null reference.
+
+src/Transport/Config/NativeDelayedDeliverySettings.cs
+  CS8618: Non-nullable property 'DelayedDeliveryPoisonQueue' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+
+src/Transport/Config/QueueAddress.cs
+  CS8625: Cannot convert null literal to non-nullable reference type.
+  CS8629: Nullable value type may be null.
+  CS8765: Nullability of type of parameter 'obj' doesn't match overridden member (possibly because of nullability attributes).
+
+src/Transport/ConnectionString.cs
+  CS8765: Nullability of type of parameter 'obj' doesn't match overridden member (possibly because of nullability attributes).
+
+src/Transport/DefaultMessageEnvelopeUnwrapper.cs
+  CS8600: Converting null literal or possible null value to non-nullable type.
+
+src/Transport/DelayDelivery/DelayedMessageEntity.cs
+  CS8618: Non-nullable property 'Body' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+  CS8618: Non-nullable property 'Destination' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+  CS8618: Non-nullable property 'Headers' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+  CS8618: Non-nullable property 'MessageId' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+  CS8618: Non-nullable property 'PartitionKey' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+  CS8618: Non-nullable property 'RowKey' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+
+src/Transport/DelayDelivery/DelayedMessagesPoller.cs
+  CS8600: Converting null literal or possible null value to non-nullable type.
+  CS8618: Non-nullable field 'delayedMessagesPollerTask' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable field 'lockManager' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable field 'pollerCancellationTokenSource' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+
+src/Transport/DelayDelivery/LockManager.cs
+  CS8618: Non-nullable field 'lease' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8625: Cannot convert null literal to non-nullable reference type.
+
+src/Transport/DelayDelivery/NativeDelayDeliveryPersistence.cs
+  CS8618: Non-nullable field 'delayedMessageStorageTableClient' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+
+src/Transport/DelayDelivery/NativeDelayedDeliveryProcessor.cs
+  CS8618: Non-nullable field 'backoffStrategy' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable field 'blobServiceClient' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable field 'delayedMessageStorageTableClient' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable field 'dispatcher' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable field 'errorQueueAddress' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable field 'poller' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+
+src/Transport/DictionaryExtensions.cs
+  CS8601: Possible null reference assignment.
+
+src/Transport/Dispatcher.cs
+  CS8601: Possible null reference assignment.
+  CS8620: Argument of type 'Dictionary<string, string>' cannot be used for parameter 'dictionary' of type 'IDictionary<string, string?>' in 'string? DictionaryExtensions.GetValueOrDefault<string, string?>(IDictionary<string, string?> dictionary, string key, string? defaultValue = null)' due to differences in the nullability of reference types.
+  CS8767: Nullability of reference types in type of parameter 'x' of 'bool MessageIdAndDestinationEqualityComparer.Equals(UnicastTransportOperation x, UnicastTransportOperation y)' doesn't match implicitly implemented member 'bool IEqualityComparer<UnicastTransportOperation>.Equals(UnicastTransportOperation? x, UnicastTransportOperation? y)' (possibly because of nullability attributes).
+  CS8767: Nullability of reference types in type of parameter 'y' of 'bool MessageIdAndDestinationEqualityComparer.Equals(UnicastTransportOperation x, UnicastTransportOperation y)' doesn't match implicitly implemented member 'bool IEqualityComparer<UnicastTransportOperation>.Equals(UnicastTransportOperation? x, UnicastTransportOperation? y)' (possibly because of nullability attributes).
+
+src/Transport/MessagePumpHelpers.cs
+  CS8629: Nullable value type may be null.
+
+src/Transport/MessageReceiver.cs
+  CS8600: Converting null literal or possible null value to non-nullable type.
+  CS8618: Non-nullable field 'circuitBreaker' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable field 'concurrencyLimiter' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable field 'limitations' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable field 'messageProcessingCancellationTokenSource' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable field 'messagePumpCancellationTokenSource' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable field 'messagePumpTasks' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8618: Non-nullable field 'receiveStrategy' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+  CS8625: Cannot convert null literal to non-nullable reference type.
+
+src/Transport/MessageRetrieved.cs
+  CS8604: Possible null reference argument for parameter 'value' in 'void Dictionary<string, string>.Add(string key, string value)'.
+  CS8618: Non-nullable field 'unwrappedMessage' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable.
+
+src/Transport/MessageWrapper.cs
+  CS8618: Non-nullable property 'Body' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+  CS8618: Non-nullable property 'CorrelationId' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+  CS8618: Non-nullable property 'Headers' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+  CS8618: Non-nullable property 'Id' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+  CS8618: Non-nullable property 'IdForCorrelation' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+  CS8618: Non-nullable property 'ReplyToAddress' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+
+src/Transport/MessageWrapperSerializer.cs
+  CS8603: Possible null reference return.
+
+src/Transport/PubSub/CachedSubscriptionStore.cs
+  CS8618: Non-nullable property 'Subscribers' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+
+src/Transport/PubSub/SubscriptionEntity.cs
+  CS8618: Non-nullable property 'Address' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+  CS8618: Non-nullable property 'Endpoint' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+  CS8618: Non-nullable property 'Topic' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable.
+
+src/Transport/Utils/ConnectionStringParser.cs
+  CS8600: Converting null literal or possible null value to non-nullable type.
+  CS8603: Possible null reference return.
+  CS8604: Possible null reference argument for parameter 'endpointSuffix' in 'StorageUri ConnectionStringParser.ConstructBlobEndpoint(string scheme, string accountName, string endpointSuffix)'.
+  CS8604: Possible null reference argument for parameter 'endpointSuffix' in 'StorageUri ConnectionStringParser.ConstructFileEndpoint(string scheme, string accountName, string endpointSuffix)'.
+  CS8604: Possible null reference argument for parameter 'endpointSuffix' in 'StorageUri ConnectionStringParser.ConstructQueueEndpoint(string scheme, string accountName, string endpointSuffix)'.
+  CS8604: Possible null reference argument for parameter 'endpointSuffix' in 'StorageUri ConnectionStringParser.ConstructTableEndpoint(string scheme, string accountName, string endpointSuffix)'.
+  CS8625: Cannot convert null literal to non-nullable reference type.
+
+src/Transport/Utils/ExceptionHeaderHelper.cs
+  CS8601: Possible null reference assignment.
+
+src/Transport/Utils/StorageUri.cs
+  CS8601: Possible null reference assignment.
+  CS8603: Possible null reference return.
+  CS8604: Possible null reference argument for parameter 'other' in 'bool StorageUri.Equals(StorageUri other)'.
+  CS8625: Cannot convert null literal to non-nullable reference type.
+  CS8765: Nullability of type of parameter 'obj' doesn't match overridden member (possibly because of nullability attributes).
+  CS8767: Nullability of reference types in type of parameter 'other' of 'bool StorageUri.Equals(StorageUri other)' doesn't match implicitly implemented member 'bool IEquatable<StorageUri>.Equals(StorageUri? other)' (possibly because of nullability attributes).
