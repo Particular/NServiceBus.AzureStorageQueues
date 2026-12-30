@@ -7,6 +7,10 @@ For a single-component decision, the pull request that implements it remains aut
 - engineers repeatedly fail to find the original rationale; or
 - a rejected alternative is likely to return.
 
+## Records
+
+- [Pass messages without an NServiceBus envelope to the pipeline](2026-12-23-pass-non-envelope-messages-to-the-pipeline.md) — why a message the transport cannot unwrap goes into the pipeline instead of straight to the error queue.
+
 ## Naming
 
 Name each file `YYYY-MM-DD-short-title.md`, using the date the decision was made.

@@ -6,10 +6,13 @@ using System.Threading;
 using System.Threading.Tasks;
 using global::Azure;
 using global::Azure.Storage.Queues;
+using global::Azure.Storage.Queues.Models;
 
-public class FakeQueueClient() : QueueClient(new Uri("http://localhost"))
+public class FakeQueueClient(string queueUri = "http://localhost/queue") : QueueClient(new Uri(queueUri))
 {
     public IReadOnlyCollection<(string messageId, string popReceipt)> DeletedMessages => deletedMessages;
+
+    public IReadOnlyCollection<BinaryData> SentMessages => sentMessages;
 
     public Func<Task<Response>> DeleteMessageCallback = () => Task.FromResult(default(Response));
 
@@ -21,5 +24,13 @@ public class FakeQueueClient() : QueueClient(new Uri("http://localhost"))
         return response;
     }
 
+    public override Task<Response<SendReceipt>> SendMessageAsync(BinaryData message, TimeSpan? timeToLive = null,
+        TimeSpan? visibilityTimeout = null, CancellationToken cancellationToken = default)
+    {
+        sentMessages.Add(message);
+        return Task.FromResult<Response<SendReceipt>>(null);
+    }
+
     readonly List<(string messageId, string popReceipt)> deletedMessages = [];
+    readonly List<BinaryData> sentMessages = [];
 }

@@ -3,7 +3,6 @@ namespace NServiceBus.Transport.AzureStorageQueues
     using System;
     using System.Collections.Generic;
     using System.Diagnostics;
-    using System.Runtime.Serialization;
     using System.Threading;
     using System.Threading.Tasks;
     using Azure.Transports.WindowsAzureStorageQueues;
@@ -202,7 +201,7 @@ namespace NServiceBus.Transport.AzureStorageQueues
             MessageWrapper message = null;
             try
             {
-                message = await retrieved.Unwrap(processingCancellationToken).ConfigureAwait(false);
+                message = retrieved.Unwrap(processingCancellationToken);
                 if (Logger.IsDebugEnabled)
                 {
                     Logger.DebugFormat("Unwrapped message ID: '{0}'", message.Id);
@@ -217,10 +216,6 @@ namespace NServiceBus.Transport.AzureStorageQueues
             catch (LeaseTimeoutException ex)
             {
                 Logger.Warn($"Dispatching the message (ID: '{message?.Id ?? "Unavailable"}') took longer than a visibility timeout. The message will reappear in the queue and will be obtained again.", ex);
-            }
-            catch (SerializationException ex)
-            {
-                Logger.Error(ex.Message, ex);
             }
             catch (Exception ex)
             {

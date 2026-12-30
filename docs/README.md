@@ -17,6 +17,7 @@ This repository implements the Azure Storage Queues transport for NServiceBus.
 
 - [NServiceBus: message dispatchers](https://github.com/Particular/NServiceBus/blob/master/docs/message-dispatchers.md) — dispatch consistency, batching, and delivery properties
 - [NServiceBus: message receivers](https://github.com/Particular/NServiceBus/blob/master/docs/message-receivers.md) — concurrency, cancellation, and shutdown
+- [NServiceBus: envelope handlers](https://github.com/Particular/NServiceBus/blob/master/docs/envelope-handlers.md) — how Core unwraps an incoming body that is not in the transport's own envelope format
 - [NServiceBus: for downstream components](https://github.com/Particular/NServiceBus/blob/master/docs/README.md#for-downstream-components) — the Core contracts relevant to this component
 
 ## Decisions and rationale
